@@ -384,6 +384,12 @@ class ApiInformationObjectsReadAction extends QubitApiAction
 
         $this->addItemToArray($ioData, 'atom_timestamps', $timestamps);
 
+        // OLS C4: let plugins add fields to the API record
+        $ioData = $this->dispatcher->filter(
+            new sfEvent($this, 'api.informationobject.read', ['resource' => $this->resource]),
+            $ioData
+        )->getReturnValue();
+
         return $ioData;
     }
 
